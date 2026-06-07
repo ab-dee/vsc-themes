@@ -1,0 +1,169 @@
+{
+  "name": "ab-material",
+  "displayName": "AB Material",
+  "description": "AB Material theme for Visual Studio Code",
+  "version": "1.0.0",
+  "publisher": "ab-dee",
+  "license": "Apache-2.0",
+  "author": "ab-dee",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ab-dee/vs-themes.git"
+  },
+  "icon": "logo.png",
+  "galleryBanner": {
+    "color": "#11131C",
+    "theme": "dark"
+  },
+  "engines": {
+    "node": ">=12",
+    "vscode": "^1.51.0"
+  },
+  "scripts": {
+    "build": "run-s cleanup build:ts build:generate-themes",
+    "cleanup": "rimraf build && rimraf dist",
+    "lint": "eslint .",
+    "build:generate-themes": "node dist/scripts/generator/index.js",
+    "build:ts": "tsc -p ./tsconfig.json && ncp dist/src/ build && ncp ab-material.config.json build",
+    "pack": "vsce package --no-dependencies",
+    "install:ext": "npm run build && npm run pack && \"${CODE_BIN:-/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code}\" --install-extension ab-material-$(node -p \"require('./package.json').version\").vsix"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "VSCode",
+    "Themes"
+  ],
+  "activationEvents": [
+    "onCommand:abMaterial.setAccent"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "main": "./build/ab-material.config",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "abMaterial.setAccent",
+        "title": "Set accent color",
+        "category": "AB Material"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "AB Material",
+      "properties": {
+        "abMaterial.accent": {
+          "type": "string",
+          "default": "Blue",
+          "enum": [
+            "Acid Lime",
+            "Blue",
+            "Breaking Bad",
+            "Bright Teal",
+            "Cyan",
+            "Graphite",
+            "Indigo",
+            "Lime",
+            "Orange",
+            "Pink",
+            "Purple",
+            "Red",
+            "Sky",
+            "Tomato",
+            "Teal",
+            "Yellow"
+          ],
+          "description": "Current accent color selected",
+          "scope": "window"
+        }
+      }
+    },
+    "themes": [
+      {
+        "label": "AB Material",
+        "path": "./build/themes/AB-Material-Default.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material High Contrast",
+        "path": "./build/themes/AB-Material-Default-High-Contrast.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Darker",
+        "path": "./build/themes/AB-Material-Darker.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Darker High Contrast",
+        "path": "./build/themes/AB-Material-Darker-High-Contrast.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Palenight",
+        "path": "./build/themes/AB-Material-Palenight.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Palenight High Contrast",
+        "path": "./build/themes/AB-Material-Palenight-High-Contrast.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Ocean",
+        "path": "./build/themes/AB-Material-Ocean.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Ocean High Contrast",
+        "path": "./build/themes/AB-Material-Ocean-High-Contrast.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Deepforest",
+        "path": "./build/themes/AB-Material-Deepforest.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material DeepForest High Contrast",
+        "path": "./build/themes/AB-Material-Deepforest-High-Contrast.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "AB Material Lighter",
+        "path": "./build/themes/AB-Material-Lighter.json",
+        "uiTheme": "vs"
+      },
+      {
+        "label": "AB Material Lighter High Contrast",
+        "path": "./build/themes/AB-Material-Lighter-High-Contrast.json",
+        "uiTheme": "vs"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@moxer/vscode-theme-generator": "1.21.0",
+    "@types/fs-extra": "8.1.0",
+    "@types/rimraf": "3.0.2",
+    "@types/vscode": "^1.51.0",
+    "@typescript-eslint/eslint-plugin": "3.3.0",
+    "@typescript-eslint/parser": "3.3.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^7.32.0",
+    "eslint-config-xo-space": "0.25.0",
+    "eslint-config-xo-typescript": "0.31.0",
+    "fs-extra": "9.0.1",
+    "ncp": "2.0.0",
+    "npm-run-all": "4.1.5",
+    "rimraf": "3.0.2",
+    "typescript": "^5.4.0"
+  }
+}

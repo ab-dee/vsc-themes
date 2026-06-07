@@ -1,0 +1,13 @@
+.gitignore
+.git/
+.vscode/
+node_modules/
+src/
+dist/
+scripts/
+tsconfig.json
+*.ts
+*.map
+*.log
+*.vsix
+user.ab-material.config.json
