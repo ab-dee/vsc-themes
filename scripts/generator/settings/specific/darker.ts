@@ -3,7 +3,7 @@ export default {
   name: 'AB-Material-Darker',
   type: 'dark',
   scheme: {
-    defaultAccent: '#3788e3',
+    defaultAccent: '#2ebeb9',
     background: '#212121',
     backgroundAlt: '#212121',
     contrastBorder: '#212121',
